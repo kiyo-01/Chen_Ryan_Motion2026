@@ -72,7 +72,7 @@ public class Player : MonoBehaviour
 
         PlayerMovement();
 
-        //PlayerRadar(circleRadius, noOfPoints);
+        PlayerRadar(circleRadius, noOfPoints);
 
         if (Keyboard.current.pKey.wasPressedThisFrame)
         {
@@ -211,44 +211,44 @@ public class Player : MonoBehaviour
         transform.position += currentVelocity * Time.deltaTime;
     }
 
-    //public void PlayerRadar(float radius, int circlePoints) 
-    //{
-    //    //color based on enemy distance
-    //    Color radarColor = Color.green;
+    public void PlayerRadar(float radius, int circlePoints) 
+    {
+        //color based on enemy distance
+        Color radarColor = Color.green;
 
-    //    //if enemy exists, check distance to enemy and change color if within circle radius
-    //    if (enemyTransform != null)
-    //    {
-    //        float distanceToEnemy = Vector3.Distance(transform.position, enemyTransform.position);
-    //        if (distanceToEnemy <= circleRadius)
-    //        {
-    //            radarColor = Color.red;
-    //        }
-    //    }
-    //    //calculate the angle steps in radians
-    //    float angleSteps = (2f * Mathf.PI) / circlePoints;
+        //if enemy exists, check distance to enemy and change color if within circle radius
+        if (enemyTransform != null)
+        {
+            float distanceToEnemy = Vector3.Distance(transform.position, enemyTransform.position);
+            if (distanceToEnemy <= circleRadius)
+            {
+                radarColor = Color.red;
+            }
+        }
+        //calculate the angle steps in radians
+        float angleSteps = (2f * Mathf.PI) / circlePoints;
 
-    //    //draw a "circle" with circlePoints number of points around the player
-    //    for (int i = 0; i < circlePoints; i++)
-    //    {
-    //        //get angles for this point and the next
-    //        float currentAngle = angleSteps * i;
-    //        float nextAngle = angleSteps * (i + 1);
+        //draw a "circle" with circlePoints number of points around the player
+        for (int i = 0; i < circlePoints; i++)
+        {
+            //get angles for this point and the next
+            float currentAngle = angleSteps * i;
+            float nextAngle = angleSteps * (i + 1);
 
-    //        //calc current point with trig, scale by radius, offset by player position
-    //        float currentX = Mathf.Cos(currentAngle) * radius;
-    //        float currentY = Mathf.Sin(currentAngle) * radius;
-    //        Vector3 currentPoint = transform.position + new Vector3(currentX, currentY, 0f);
+            //calc current point with trig, scale by radius, offset by player position
+            float currentX = Mathf.Cos(currentAngle) * radius;
+            float currentY = Mathf.Sin(currentAngle) * radius;
+            Vector3 currentPoint = transform.position + new Vector3(currentX, currentY, 0f);
 
-    //        //calc next point
-    //        float nextX = Mathf.Cos(nextAngle) * radius;
-    //        float nextY = Mathf.Sin(nextAngle) * radius;
-    //        Vector3 nextPoint = transform.position + new Vector3(nextX, nextY, 0f);
+            //calc next point
+            float nextX = Mathf.Cos(nextAngle) * radius;
+            float nextY = Mathf.Sin(nextAngle) * radius;
+            Vector3 nextPoint = transform.position + new Vector3(nextX, nextY, 0f);
 
-    //        //draw the seg
-    //        Debug.DrawLine(currentPoint, nextPoint, radarColor);
-    //    }
-    //}
+            //draw the seg
+            Debug.DrawLine(currentPoint, nextPoint, radarColor);
+        }
+    }
 
     public void SpawnPowerups (float radius, int numberOfPowerups)
     {
