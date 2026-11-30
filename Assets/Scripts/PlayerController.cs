@@ -7,31 +7,51 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public Rigidbody2D rb;
-    private bool facingLeft = true;
     //horizontal move stuff
     public float maxSpeed = 5f;
     public float accelTime = 0.5f;
     private float accel;
+    public float deccelTime = 0.5f;
+    private float deccel;
     //vertical jump stuff
     public float apexJHeight = 4f;
     public float apexJTime = 0.4f;
     private float initialJVelo = 20f;
     private float gravity;
     private bool wasJTriggered = false;
+    public float terminalSpeed = -10f;
+    //coyote time
+    public float coyoteTime = 0.15f;
+    private float lastGrounded;
+    //dashing stuff
+    public float dashSpeed = 5f;
+    public float dashDuration = 0.2f;
+    private float timeDashing = 0f;
 
     public float groundCheckDistance = 1f;
     public LayerMask groundLayer;
+
+    private FacingDirection lastFacingDirection = FacingDirection.left;
 
     public enum FacingDirection
     {
         left, right
     }
 
+    public enum MoveState
+    {
+        idle, walking, jumping
+    }
+    private MoveState currentMoveState = MoveState.idle;
+    private bool isDashing = false;
+    private bool dashTriggered = false; //the exact moment the player starts to dash
+
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         accel = maxSpeed / accelTime;
+        deccel = maxSpeed / deccelTime;
         gravity = -2 * apexJHeight / (apexJTime * apexJTime);
         initialJVelo = 2 * apexJHeight / apexJTime;
     }
@@ -46,25 +66,22 @@ public class PlayerController : MonoBehaviour
         if (Keyboard.current.aKey.isPressed)
         {
             playerInput.x = -1;
-            facingLeft = true;
         }
         else if (Keyboard.current.dKey.isPressed)
         {
             playerInput.x = 1;
-            facingLeft = false;
         }
         else
         {
             playerInput.x = 0;
         }
-
         MovementUpdate(playerInput);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.wKey.wasPressedThisFrame && IsGrounded() || Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded())
+        if (Keyboard.current.wKey.wasPressedThisFrame && IsGrounded() || Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             wasJTriggered = true;
         }
@@ -74,16 +91,52 @@ public class PlayerController : MonoBehaviour
             gravity *= 2;
         } 
         else if (Keyboard.current.sKey.wasReleasedThisFrame)
-            {
+        {
                 gravity /= 2;
-            }
-
+        }
+        
+        if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
+        {
+            isDashing = true;
+            dashTriggered = true;
+        }
     }
 
     private void MovementUpdate(Vector2 playerInput)
     {
         Vector2 newVelocity = rb.linearVelocity;
 
+        if (!isDashing)
+        {
+            newVelocity = WalkUpdate(playerInput, newVelocity);
+        }
+        else
+        {
+            if (dashTriggered)
+            { 
+                if (lastFacingDirection == FacingDirection.left)
+                {
+                    newVelocity.x = -dashSpeed;
+                }
+                else
+                {
+                    newVelocity.x = dashSpeed;
+                }
+                dashTriggered = false;
+            }
+            timeDashing += Time.deltaTime;
+            
+            if (timeDashing >= dashDuration)
+            {
+                timeDashing = 0f;
+                isDashing = false;
+            }
+        }
+        rb.linearVelocity = newVelocity;
+    }
+
+    private Vector2 WalkUpdate(Vector2 playerInput, Vector2 newVelocity)
+    {
         if (playerInput.x != 0)
         {
             //accelerate the player in the direction of the input
@@ -92,8 +145,16 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
+            float changeInXVelocity = Mathf.Sign(newVelocity.x) * deccel * Time.deltaTime;
             //if the player is not pressing any input, slow down the player to a stop
-            newVelocity.x = 0;
+            if (Mathf.Abs(changeInXVelocity) > Mathf.Abs(newVelocity.x))
+            {
+                newVelocity.x = 0f;
+            }
+            else
+            {
+                newVelocity.x -= changeInXVelocity;
+            }
         }
 
         //if (Keyboard.current.wKey.wasPressedThisFrame && IsGrounded())
@@ -102,20 +163,37 @@ public class PlayerController : MonoBehaviour
         //}
 
         //apply the gravity that we calc over time
+        newVelocity.y += gravity * Time.deltaTime;
 
-        if (IsGrounded() != true)
+
+        if (IsGrounded())
         {
-            newVelocity.y += gravity * Time.deltaTime;
+            //remember last time player was grounded
+            lastGrounded = Time.time;
         }
-        //if the player provides the input for the jump, give initial jump velocity
 
-        if (wasJTriggered)
+        //max fall speed
+        if (newVelocity.y < terminalSpeed)
+        {
+            newVelocity.y = terminalSpeed;
+        }
+
+        //allow jump if grounded within coyoteTime seconds
+        bool canCJump = (Time.time - lastGrounded) <= coyoteTime;
+
+        //if the player provides the input for the jump, give initial jump velocity
+        if (wasJTriggered && canCJump)
         {
             newVelocity.y = initialJVelo;
             wasJTriggered = false;
+            lastGrounded = -999f; //added to stop double jumping
         }
-        
-        rb.linearVelocity = newVelocity;
+        else if (wasJTriggered)
+        {
+            wasJTriggered = false;
+        }
+
+        return newVelocity;
     }
 
     public bool IsWalking()
@@ -128,16 +206,22 @@ public class PlayerController : MonoBehaviour
     {
         //https://youtu.be/xH-x7YFS7vU?si=Vbr8rG3lbHd7Oukc
         //found a video for how to use layermask
+        Debug.DrawLine(transform.position, transform.position + Vector3.down * groundCheckDistance, Color.red);
+
         return Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, groundLayer);
     }
 
     public FacingDirection GetFacingDirection()
     {
-        if (facingLeft == false)
+        if(rb.linearVelocity.x > 0)
         {
-            return FacingDirection.right;
+            lastFacingDirection = FacingDirection.right;
+        }
+        else if (rb.linearVelocity.x < 0)
+        {
+            lastFacingDirection = FacingDirection.left;
         }
 
-        return FacingDirection.left; //default direction
+        return lastFacingDirection; //default direction
     }
 }
