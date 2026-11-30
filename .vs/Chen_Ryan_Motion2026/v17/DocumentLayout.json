@@ -1,7 +1,24 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\ryanw\\source\\repos\\Chen_Ryan_Motion2026\\Chen_Ryan_Motion2026\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F1449248-0E71-A41E-2552-A001CE751272}|Assembly-CSharp.csproj|c:\\users\\owner\\source\\repos\\chen_ryan_motion2026\\assets\\scripts\\turrettest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1449248-0E71-A41E-2552-A001CE751272}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\turrettest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1449248-0E71-A41E-2552-A001CE751272}|Assembly-CSharp.csproj|c:\\users\\owner\\source\\repos\\chen_ryan_motion2026\\assets\\scripts\\turret.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1449248-0E71-A41E-2552-A001CE751272}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\turret.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1449248-0E71-A41E-2552-A001CE751272}|Assembly-CSharp.csproj|c:\\users\\owner\\source\\repos\\chen_ryan_motion2026\\assets\\scripts\\searchlight.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1449248-0E71-A41E-2552-A001CE751272}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\searchlight.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F1449248-0E71-A41E-2552-A001CE751272}|Assembly-CSharp.csproj|c:\\users\\owner\\source\\repos\\chen_ryan_motion2026\\assets\\scripts\\controllers\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1449248-0E71-A41E-2552-A001CE751272}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\controllers\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +26,63 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TurretTest.cs",
+              "DocumentMoniker": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\Assets\\Scripts\\TurretTest.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\TurretTest.cs",
+              "ToolTip": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\Assets\\Scripts\\TurretTest.cs",
+              "RelativeToolTip": "Assets\\Scripts\\TurretTest.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-19T18:40:24.273Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Turret.cs",
+              "DocumentMoniker": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\Assets\\Scripts\\Turret.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Turret.cs",
+              "ToolTip": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\Assets\\Scripts\\Turret.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Turret.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-19T18:40:14.215Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SearchLight.cs",
+              "DocumentMoniker": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\Assets\\Scripts\\SearchLight.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SearchLight.cs",
+              "ToolTip": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\Assets\\Scripts\\SearchLight.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SearchLight.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-19T18:39:33.489Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Player.cs",
+              "DocumentMoniker": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\Assets\\Scripts\\Controllers\\Player.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Controllers\\Player.cs",
+              "ToolTip": "C:\\Users\\owner\\source\\repos\\Chen_Ryan_Motion2026\\Assets\\Scripts\\Controllers\\Player.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Controllers\\Player.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAwwEoAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-19T18:20:21.287Z",
+              "EditorCaption": ""
             }
           ]
         }
