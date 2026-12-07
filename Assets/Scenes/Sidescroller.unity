@@ -1757,10 +1757,13 @@ MonoBehaviour:
   rb: {fileID: 0}
   maxSpeed: 5
   accelTime: 0.1
+  deccelTime: 0.5
   apexJHeight: 3
   apexJTime: 0.7
   terminalSpeed: -10
   coyoteTime: 0.15
+  dashSpeed: 5
+  dashDuration: 0.2
   groundCheckDistance: 0.7
   groundLayer:
     serializedVersion: 2
@@ -1810,7 +1813,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -1822,7 +1825,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 0
 --- !u!61 &1433354318
 BoxCollider2D:
   m_ObjectHideFlags: 0

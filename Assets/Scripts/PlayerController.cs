@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     private float accel;
     public float deccelTime = 0.5f;
     private float deccel;
+    public Vector2 playerInput = new Vector2();
     //vertical jump stuff
     public float apexJHeight = 4f;
     public float apexJTime = 0.4f;
@@ -27,6 +28,9 @@ public class PlayerController : MonoBehaviour
     public float dashSpeed = 5f;
     public float dashDuration = 0.2f;
     private float timeDashing = 0f;
+    //flip stuff
+    public float flipDegrees = 360f;
+    private bool isFlipping = false;
 
     public float groundCheckDistance = 1f;
     public LayerMask groundLayer;
@@ -62,7 +66,6 @@ public class PlayerController : MonoBehaviour
         //manage the actual movement of the character.
 
         //check if the player is pressing left or right and set the playerInput accordingly
-        Vector2 playerInput = new Vector2();
         if (Keyboard.current.aKey.isPressed)
         {
             playerInput.x = -1;
@@ -187,10 +190,39 @@ public class PlayerController : MonoBehaviour
             newVelocity.y = initialJVelo;
             wasJTriggered = false;
             lastGrounded = -999f; //added to stop double jumping
+
+            float totalAirTime = apexJTime * 2; //total time in the air is double the apex time
+            float spinSpeed = flipDegrees / totalAirTime; //degrees per second
+            isFlipping = true;
+
+            float direction;
+            if (lastFacingDirection == FacingDirection.left)
+            {
+                direction = 1f; //clockwise spin
+            }
+            else
+            {
+                direction = -1f; //counterclockwise spin
+            }
+
+            rb.angularVelocity = spinSpeed * direction;
         }
         else if (wasJTriggered)
         {
             wasJTriggered = false;
+        }
+
+        if (isFlipping && IsGrounded() && newVelocity.y <= 0f) //once done flipping and grounded, reset rotation
+        {
+            rb.angularVelocity = 0f;
+            transform.rotation = Quaternion.identity;
+            isFlipping = false;
+        }
+
+        if (!isFlipping)
+        {
+            rb.angularVelocity = 0f;
+            transform.rotation = Quaternion.identity;
         }
 
         return newVelocity;
@@ -213,11 +245,11 @@ public class PlayerController : MonoBehaviour
 
     public FacingDirection GetFacingDirection()
     {
-        if(rb.linearVelocity.x > 0)
+        if(playerInput.x > 0)
         {
             lastFacingDirection = FacingDirection.right;
         }
-        else if (rb.linearVelocity.x < 0)
+        else if (playerInput.x < 0)
         {
             lastFacingDirection = FacingDirection.left;
         }
