@@ -142,7 +142,7 @@ public class PlayerController : MonoBehaviour
     {
         if (playerInput.x != 0)
         {
-            //if moving in opposite direction of input, boost reversal accel
+            //if moving in opposite direction of input, carry the speed to the opposite direction
             if (playerInput.x * newVelocity.x < 0f)
             {
                 newVelocity.x = -newVelocity.x;

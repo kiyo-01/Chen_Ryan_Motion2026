@@ -1756,14 +1756,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 0}
   maxSpeed: 5
-  accelTime: 0.1
+  accelTime: 0.4
   deccelTime: 0.5
+  playerInput: {x: 0, y: 0}
   apexJHeight: 3
   apexJTime: 0.7
   terminalSpeed: -10
   coyoteTime: 0.15
   dashSpeed: 5
   dashDuration: 0.2
+  flipDegrees: 360
   groundCheckDistance: 0.7
   groundLayer:
     serializedVersion: 2
