@@ -142,6 +142,12 @@ public class PlayerController : MonoBehaviour
     {
         if (playerInput.x != 0)
         {
+            //if moving in opposite direction of input, boost reversal accel
+            if (playerInput.x * newVelocity.x < 0f)
+            {
+                newVelocity.x = -newVelocity.x;
+            }
+
             //accelerate the player in the direction of the input
             newVelocity.x += playerInput.x * accel * Time.deltaTime;
             newVelocity.x = Mathf.Clamp(newVelocity.x, -maxSpeed, maxSpeed);
@@ -212,17 +218,11 @@ public class PlayerController : MonoBehaviour
             wasJTriggered = false;
         }
 
-        if (isFlipping && IsGrounded() && newVelocity.y <= 0f) //once done flipping and grounded, reset rotation
+        if (isFlipping && IsGrounded() && newVelocity.y <= 0f || !isFlipping) //once done flipping and grounded, reset rotation
         {
             rb.angularVelocity = 0f;
             transform.rotation = Quaternion.identity;
             isFlipping = false;
-        }
-
-        if (!isFlipping)
-        {
-            rb.angularVelocity = 0f;
-            transform.rotation = Quaternion.identity;
         }
 
         return newVelocity;
