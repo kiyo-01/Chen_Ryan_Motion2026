@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Schema;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
@@ -42,13 +43,15 @@ public class PlayerController : MonoBehaviour
         left, right
     }
 
-    public enum MoveState
+    public enum VisualState
     {
         idle, walking, jumping
     }
-    private MoveState currentMoveState = MoveState.idle;
+    private VisualState currentVisualState = VisualState.idle;
     private bool isDashing = false;
     private bool dashTriggered = false; //the exact moment the player starts to dash
+
+    public UnityEvent<VisualState> onVisualStateChange;
 
     // Start is called before the first frame update
     void Start()
@@ -103,7 +106,64 @@ public class PlayerController : MonoBehaviour
             isDashing = true;
             dashTriggered = true;
         }
+
+        StateUpdate();
     }
+
+    private void StateUpdate()
+    {
+        bool isWalking = IsWalking();
+        bool isGrounded = IsGrounded();
+
+        switch (currentVisualState)
+        {
+            case VisualState.idle:
+                //do stuff because the player is idle
+                if (isWalking)
+                {
+                    currentVisualState = VisualState.walking;
+                    onVisualStateChange.Invoke(currentVisualState);
+                }
+                if (!isGrounded)
+                {
+                    currentVisualState = VisualState.jumping;
+                    onVisualStateChange.Invoke(currentVisualState);
+                }
+                break;
+
+            case VisualState.walking:
+                //do stuff because the player is walking
+                if (!isWalking)
+                {
+                    currentVisualState = VisualState.idle;
+                    onVisualStateChange.Invoke(currentVisualState);
+                }
+                if (!isGrounded)
+                {
+                    currentVisualState = VisualState.jumping;
+                    onVisualStateChange.Invoke(currentVisualState);
+                }
+                break;
+
+            case VisualState.jumping:
+                //do stuff because the player is jumping
+                if (isGrounded)
+                {
+                    if (isWalking)
+                    {
+                        currentVisualState = VisualState.walking;
+                        onVisualStateChange.Invoke(currentVisualState);
+                    }
+                    else
+                    {
+                        currentVisualState = VisualState.idle;
+                        onVisualStateChange.Invoke(currentVisualState);
+                    }
+                }
+                break;
+        }
+    }
+
 
     private void MovementUpdate(Vector2 playerInput)
     {
@@ -236,11 +296,12 @@ public class PlayerController : MonoBehaviour
     }
     public bool IsGrounded()
     {
+        bool areWeGroundedNow = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, groundLayer);
         //https://youtu.be/xH-x7YFS7vU?si=Vbr8rG3lbHd7Oukc
         //found a video for how to use layermask
         Debug.DrawLine(transform.position, transform.position + Vector3.down * groundCheckDistance, Color.red);
 
-        return Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, groundLayer);
+        return areWeGroundedNow;
     }
 
     public FacingDirection GetFacingDirection()
