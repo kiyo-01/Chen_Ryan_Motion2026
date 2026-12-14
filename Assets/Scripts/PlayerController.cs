@@ -264,6 +264,7 @@ public class PlayerController : MonoBehaviour
 
         //allow jump if grounded within coyoteTime seconds
         bool canCJump = (Time.time - lastGrounded) <= coyoteTime;
+        //set is jump buffered to true if...
         bool isJumpBuffered = jumpBufferCounter > 0f;
 
         //if the player provides the input for the jump, give initial jump velocity
@@ -271,7 +272,7 @@ public class PlayerController : MonoBehaviour
         {
             newVelocity.y = initialJVelo;
             wasJTriggered = true;
-            jumpBufferCounter = 0f;
+            jumpBufferCounter = 0f; //reset counter after you started jumping
             lastGrounded = -999f; //added to stop double jumping
 
             float totalAirTime = apexJTime * 2; //total time in the air is double the apex time
@@ -288,11 +289,11 @@ public class PlayerController : MonoBehaviour
                 direction = -1f; //counterclockwise spin
             }
 
-            rb.angularVelocity = spinSpeed * direction;
+            rb.angularVelocity = spinSpeed * direction; //spin, wee
         }
         else if (wasJTriggered)
         {
-            wasJTriggered = false;
+            wasJTriggered = false; //if you pressed jump in an invalid state, reset
         }
 
         if (isFlipping && IsGrounded() && newVelocity.y <= 0f || !isFlipping) //once done flipping and grounded, reset rotation
