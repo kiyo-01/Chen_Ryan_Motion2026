@@ -32,6 +32,9 @@ public class PlayerController : MonoBehaviour
     //flip stuff
     public float flipDegrees = 360f;
     private bool isFlipping = false;
+    //jump buffer
+    public float jumpBufferTime = 0.15f;
+    private float jumpBufferCounter = 0f;
 
     public float groundCheckDistance = 1f;
     public LayerMask groundLayer;
@@ -87,9 +90,10 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.wKey.wasPressedThisFrame && IsGrounded() || Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            wasJTriggered = true;
+            //wasJTriggered = true;
+            jumpBufferCounter = jumpBufferTime;
         }
 
         if (Keyboard.current.sKey.wasPressedThisFrame)
@@ -105,6 +109,12 @@ public class PlayerController : MonoBehaviour
         {
             isDashing = true;
             dashTriggered = true;
+        }
+
+        if(jumpBufferCounter > 0f)
+        {
+            //track time since jump buffered
+            jumpBufferCounter -= Time.deltaTime;
         }
 
         StateUpdate();
@@ -234,11 +244,16 @@ public class PlayerController : MonoBehaviour
         //apply the gravity that we calc over time
         newVelocity.y += gravity * Time.deltaTime;
 
-
         if (IsGrounded())
         {
             //remember last time player was grounded
             lastGrounded = Time.time;
+            
+            //reset jump flag so can jump again
+            if (newVelocity.y <= 0f)
+            {
+                wasJTriggered = false;
+            }
         }
 
         //max fall speed
@@ -249,12 +264,14 @@ public class PlayerController : MonoBehaviour
 
         //allow jump if grounded within coyoteTime seconds
         bool canCJump = (Time.time - lastGrounded) <= coyoteTime;
+        bool isJumpBuffered = jumpBufferCounter > 0f;
 
         //if the player provides the input for the jump, give initial jump velocity
-        if (wasJTriggered && canCJump)
+        if (isJumpBuffered && canCJump && !wasJTriggered)
         {
             newVelocity.y = initialJVelo;
-            wasJTriggered = false;
+            wasJTriggered = true;
+            jumpBufferCounter = 0f;
             lastGrounded = -999f; //added to stop double jumping
 
             float totalAirTime = apexJTime * 2; //total time in the air is double the apex time

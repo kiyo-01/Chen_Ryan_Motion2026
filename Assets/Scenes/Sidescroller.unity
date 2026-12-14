@@ -1766,6 +1766,7 @@ MonoBehaviour:
   dashSpeed: 10
   dashDuration: 0.2
   flipDegrees: 360
+  jumpBufferTime: 0.3
   groundCheckDistance: 0.7
   groundLayer:
     serializedVersion: 2
